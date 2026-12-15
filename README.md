@@ -62,6 +62,7 @@ src/app/
 - Liste de 6 événements, dont 2 gratuits, affichée avec `@for` et `track event.id`.
 - Filtre par catégorie mémorisé dans un Signal. La catégorie « Rencontre » n'a pas encore d'événement et montre le message « Aucun événement disponible » (`@empty`).
 - Recherche par titre avec `[(ngModel)]` (two-way binding).
+- Tri par date ou par prix.
 - Ajout et retrait des favoris avec compteur. Les favoris sont conservés en changeant de page, mais sont perdus au rechargement du navigateur.
 - Pipes `date`, `currency` et `uppercase`, avec un affichage en français.
 - Page de détail, message pour un identifiant inexistant et page 404.

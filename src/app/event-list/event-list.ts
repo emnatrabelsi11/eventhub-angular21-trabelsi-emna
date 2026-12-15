@@ -15,6 +15,7 @@ export class EventList {
   events = signal(EVENTS_DATA);
   selectedCategory = signal('Tous');
   searchText = signal('');
+  sortBy = signal('date');
   favorites = FAVORITES;
 
   favoritesCount = computed(() => this.favorites().length);
@@ -24,7 +25,10 @@ export class EventList {
     const text = this.searchText().trim().toLowerCase();
     return this.events()
       .filter((e) => category === 'Tous' || e.category === category)
-      .filter((e) => e.title.toLowerCase().includes(text));
+      .filter((e) => e.title.toLowerCase().includes(text))
+      .sort((a, b) =>
+        this.sortBy() === 'price' ? a.price - b.price : a.date.localeCompare(b.date),
+      );
   });
 
   onCategoryChange(category: string) {

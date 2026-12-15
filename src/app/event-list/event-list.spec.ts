@@ -44,4 +44,9 @@ describe('EventList', () => {
     component.searchText.set('football');
     expect(component.filteredEvents().map((e) => e.id)).toEqual([5]);
   });
+
+  it('should sort events by price', () => {
+    component.sortBy.set('price');
+    expect(component.filteredEvents().map((e) => e.price)).toEqual([0, 0, 5, 10, 15, 20]);
+  });
 });
