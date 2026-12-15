@@ -25,6 +25,22 @@
   font-weight: 600;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-favorite {
+  border-color: #c2184b;
+  color: #c2184b;
+}
+
+.btn-favorite.active {
+  background-color: #c2184b;
+  color: white;
+}
+
 @media (max-width: 768px) {
   .details {
     grid-template-columns: 1fr;

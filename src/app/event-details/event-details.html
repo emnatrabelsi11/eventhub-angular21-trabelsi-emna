@@ -17,7 +17,20 @@
           }
         </li>
       </ul>
-      <a class="btn btn-primary" routerLink="/events">Retour à la liste</a>
+      <div class="actions">
+        <button
+          (click)="onFavoriteToggle(e.id)"
+          [class.active]="isFavorite()"
+          class="btn btn-favorite"
+          type="button">
+          @if (isFavorite()) {
+            ♥ Retirer des favoris
+          } @else {
+            ♡ Ajouter aux favoris
+          }
+        </button>
+        <a class="btn btn-primary" routerLink="/events">Retour à la liste</a>
+      </div>
     </div>
   </div>
 } @else {

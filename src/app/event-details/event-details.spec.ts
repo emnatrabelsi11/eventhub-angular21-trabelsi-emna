@@ -28,4 +28,11 @@ describe('EventDetails', () => {
     await fixture.whenStable();
     expect(fixture.nativeElement.textContent).toContain('Événement introuvable');
   });
+
+  it('should add then remove the event from favorites', () => {
+    component.onFavoriteToggle(1);
+    expect(component.isFavorite()).toBe(true);
+    component.onFavoriteToggle(1);
+    expect(component.isFavorite()).toBe(false);
+  });
 });

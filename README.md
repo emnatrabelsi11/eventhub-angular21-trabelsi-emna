@@ -65,7 +65,7 @@ src/app/
 - Tri par date ou par prix.
 - Ajout et retrait des favoris avec compteur. Un clic sur le compteur affiche uniquement les favoris. Les favoris sont conservés en changeant de page, mais sont perdus au rechargement du navigateur.
 - Pipes `date`, `currency` et `uppercase`, avec un affichage en français.
-- Page de détail, message pour un identifiant inexistant et page 404.
+- Page de détail avec bouton des favoris, message pour un identifiant inexistant et page 404.
 - Interface adaptée à l'ordinateur et au téléphone.
 
 ## Captures d'écran
