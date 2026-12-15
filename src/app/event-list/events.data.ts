@@ -85,6 +85,4 @@ export const CATEGORIES = ['Tous', 'Atelier', 'Conférence', 'Sport', 'Rencontre
 
 // Identifiants des favoris. Le Signal est déclaré ici, et non dans EventList,
 // pour que les favoris soient conservés quand on change de page.
-export const FAVORITES = signal<number[]>(
-  JSON.parse(localStorage.getItem('favorites') ?? '[]'),
-);
+export const FAVORITES = signal<number[]>(JSON.parse(localStorage.getItem('favorites') ?? '[]'));
