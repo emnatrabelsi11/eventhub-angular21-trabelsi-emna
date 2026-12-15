@@ -63,7 +63,7 @@ src/app/
 - Filtre par catégorie mémorisé dans un Signal. La catégorie « Rencontre » n'a pas encore d'événement et montre le message « Aucun événement disponible » (`@empty`).
 - Recherche par titre avec `[(ngModel)]` (two-way binding).
 - Tri par date ou par prix.
-- Ajout et retrait des favoris avec compteur. Un clic sur le compteur affiche uniquement les favoris. Les favoris sont conservés en changeant de page, mais sont perdus au rechargement du navigateur.
+- Ajout et retrait des favoris avec compteur. Un clic sur le compteur affiche uniquement les favoris. Les favoris sont enregistrés dans le navigateur (`localStorage`) et conservés après un rechargement.
 - Pipes `date`, `currency` et `uppercase`, avec un affichage en français.
 - Page de détail avec bouton des favoris, message pour un identifiant inexistant et page 404.
 - Interface adaptée à l'ordinateur et au téléphone.
