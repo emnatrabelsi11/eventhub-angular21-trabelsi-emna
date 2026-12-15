@@ -1,0 +1,42 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { EventList } from './event-list';
+
+describe('EventList', () => {
+  let component: EventList;
+  let fixture: ComponentFixture<EventList>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [EventList],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(EventList);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should filter events by category', () => {
+    component.onCategoryChange('Sport');
+    expect(component.filteredEvents().length).toBe(2);
+  });
+
+  it('should display a message when the list is empty', async () => {
+    component.onCategoryChange('Rencontre');
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain('Aucun événement disponible');
+  });
+
+  it('should add then remove a favorite', () => {
+    component.onFavoriteToggle(1);
+    expect(component.favoritesCount()).toBe(1);
+    component.onFavoriteToggle(1);
+    expect(component.favoritesCount()).toBe(0);
+  });
+});
