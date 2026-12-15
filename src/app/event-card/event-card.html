@@ -1,0 +1,29 @@
+<div [class.favorite]="isFavorite()" class="card h-100">
+  <img [alt]="event().title" [src]="event().imageUrl" class="card-img-top">
+  <div class="card-body d-flex flex-column">
+    <p class="category">{{ event().category | uppercase }}</p>
+    <h2 class="h5 card-title">{{ event().title }}</h2>
+    <p class="mb-1">{{ event().date | date: 'd MMMM yyyy' }}</p>
+    <p class="price">
+      @if (event().price === 0) {
+        Gratuit
+      } @else {
+        {{ event().price | currency: 'TND' : 'code' : '1.0-2' }}
+      }
+    </p>
+    <div class="actions">
+      <button
+        (click)="onToggleFavorite()"
+        [class.active]="isFavorite()"
+        class="btn btn-favorite"
+        type="button">
+        @if (isFavorite()) {
+          ♥ Retirer des favoris
+        } @else {
+          ♡ Ajouter aux favoris
+        }
+      </button>
+      <a [routerLink]="['/events', event().id]" class="btn btn-primary">Voir les détails</a>
+    </div>
+  </div>
+</div>

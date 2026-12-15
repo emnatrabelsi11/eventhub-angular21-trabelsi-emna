@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.card {
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(31, 42, 90, 0.12);
+}
+
+.card.favorite {
+  border-color: #c2184b;
+}
+
+.card-img-top {
+  height: 170px;
+  object-fit: cover;
+}
+
+.category {
+  margin-bottom: 4px;
+  color: #5a6584;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.btn-favorite {
+  border-color: #c2184b;
+  color: #c2184b;
+}
+
+.btn-favorite.active {
+  background-color: #c2184b;
+  color: white;
+}
