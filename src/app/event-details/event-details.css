@@ -1,0 +1,36 @@
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(31, 42, 90, 0.12);
+}
+
+.details-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details-body {
+  padding: 24px;
+}
+
+.category {
+  margin-bottom: 4px;
+  color: #5a6584;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .details-image {
+    height: 220px;
+  }
+}

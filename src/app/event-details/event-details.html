@@ -1,0 +1,29 @@
+@if (event(); as e) {
+  <div class="details">
+    <img [alt]="e.title" [src]="e.imageUrl" class="details-image">
+    <div class="details-body">
+      <p class="category">{{ e.category | uppercase }}</p>
+      <h1 class="h2">{{ e.title }}</h1>
+      <p>{{ e.description }}</p>
+      <ul class="list-unstyled">
+        <li><strong>Date :</strong> {{ e.date | date: 'EEEE d MMMM yyyy' }}</li>
+        <li><strong>Lieu :</strong> {{ e.place }}</li>
+        <li>
+          <strong>Prix :</strong>
+          @if (e.price === 0) {
+            Gratuit
+          } @else {
+            {{ e.price | currency: 'TND' : 'code' : '1.0-2' }}
+          }
+        </li>
+      </ul>
+      <a class="btn btn-primary" routerLink="/events">Retour à la liste</a>
+    </div>
+  </div>
+} @else {
+  <div class="text-center py-5">
+    <h1 class="h2">Événement introuvable</h1>
+    <p>Aucun événement ne correspond à l’identifiant « {{ id() }} ».</p>
+    <a class="btn btn-primary" routerLink="/events">Retour à la liste</a>
+  </div>
+}
