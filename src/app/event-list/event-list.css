@@ -8,12 +8,16 @@
 }
 
 .favorites-count {
-  margin: 0;
   padding: 6px 14px;
+  border: 2px solid transparent;
   border-radius: 20px;
   background-color: #fde7ec;
   color: #a3153a;
   font-weight: 600;
+}
+
+.favorites-count.active {
+  border-color: #a3153a;
 }
 
 .toolbar {

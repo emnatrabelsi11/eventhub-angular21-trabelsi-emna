@@ -49,4 +49,11 @@ describe('EventList', () => {
     component.sortBy.set('price');
     expect(component.filteredEvents().map((e) => e.price)).toEqual([0, 0, 5, 10, 15, 20]);
   });
+
+  it('should display only the favorites', () => {
+    component.onFavoriteToggle(3);
+    component.toggleOnlyFavorites();
+    expect(component.filteredEvents().map((e) => e.id)).toEqual([3]);
+    component.onFavoriteToggle(3);
+  });
 });

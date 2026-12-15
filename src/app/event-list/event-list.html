@@ -1,6 +1,13 @@
 <div class="list-header">
   <h1 class="h2 mb-0">Nos événements</h1>
-  <p class="favorites-count">♥ Favoris : {{ favoritesCount() }}</p>
+  <button
+    (click)="toggleOnlyFavorites()"
+    [attr.aria-pressed]="onlyFavorites()"
+    [class.active]="onlyFavorites()"
+    class="favorites-count"
+    type="button">
+    ♥ Favoris : {{ favoritesCount() }}
+  </button>
 </div>
 
 <div class="toolbar">
