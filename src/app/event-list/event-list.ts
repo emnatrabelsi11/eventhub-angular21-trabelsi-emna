@@ -1,10 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { EventCard } from '../event-card/event-card';
 import { CATEGORIES, EVENTS_DATA, FAVORITES } from './events.data';
 
 @Component({
   selector: 'app-event-list',
-  imports: [EventCard],
+  imports: [EventCard, FormsModule],
   templateUrl: './event-list.html',
   styleUrl: './event-list.css',
 })
@@ -13,15 +14,17 @@ export class EventList {
 
   events = signal(EVENTS_DATA);
   selectedCategory = signal('Tous');
+  searchText = signal('');
   favorites = FAVORITES;
 
   favoritesCount = computed(() => this.favorites().length);
 
   filteredEvents = computed(() => {
     const category = this.selectedCategory();
-    return category === 'Tous'
-      ? this.events()
-      : this.events().filter((e) => e.category === category);
+    const text = this.searchText().trim().toLowerCase();
+    return this.events()
+      .filter((e) => category === 'Tous' || e.category === category)
+      .filter((e) => e.title.toLowerCase().includes(text));
   });
 
   onCategoryChange(category: string) {

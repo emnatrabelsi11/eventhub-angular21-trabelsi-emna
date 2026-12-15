@@ -16,6 +16,17 @@
   font-weight: 600;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolbar .form-control {
+  flex: 1 1 220px;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;

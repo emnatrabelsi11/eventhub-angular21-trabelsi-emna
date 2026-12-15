@@ -39,4 +39,9 @@ describe('EventList', () => {
     component.onFavoriteToggle(1);
     expect(component.favoritesCount()).toBe(0);
   });
+
+  it('should search events by title', () => {
+    component.searchText.set('football');
+    expect(component.filteredEvents().map((e) => e.id)).toEqual([5]);
+  });
 });

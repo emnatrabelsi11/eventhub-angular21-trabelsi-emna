@@ -3,6 +3,15 @@
   <p class="favorites-count">♥ Favoris : {{ favoritesCount() }}</p>
 </div>
 
+<div class="toolbar">
+  <input
+    [(ngModel)]="searchText"
+    aria-label="Rechercher un événement"
+    class="form-control"
+    placeholder="Rechercher un événement"
+    type="search">
+</div>
+
 <div aria-label="Filtrer par catégorie" class="filters" role="group">
   @for (category of categories; track category) {
     <button
