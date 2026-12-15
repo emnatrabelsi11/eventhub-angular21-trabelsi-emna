@@ -35,6 +35,10 @@
   color: white;
 }
 
+.results {
+  color: #5a6584;
+}
+
 .empty {
   padding: 48px 16px;
   border: 2px dashed #c3cae0;

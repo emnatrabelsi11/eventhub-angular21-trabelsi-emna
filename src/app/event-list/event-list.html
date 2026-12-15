@@ -16,6 +16,8 @@
   }
 </div>
 
+<p class="results">{{ filteredEvents().length }} événement(s) affiché(s)</p>
+
 <div class="row">
   @for (event of filteredEvents(); track event.id) {
     <div class="col-12 col-md-6 col-lg-4 mb-4">
