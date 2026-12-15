@@ -1,0 +1,15 @@
+/* Styles globaux : chargés après Bootstrap (voir angular.json) */
+body {
+  background-color: #f4f6fb;
+  color: #25304a;
+}
+
+.btn-primary {
+  background-color: #3949ab;
+  border-color: #3949ab;
+}
+
+.btn-primary:hover {
+  background-color: #2c3a8c;
+  border-color: #2c3a8c;
+}
